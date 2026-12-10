@@ -32,15 +32,14 @@ button{font:inherit;color:inherit}
 
 /* home */
 .view{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(24px,4vw,48px);padding-block:48px}
-#home{position:relative;overflow:hidden;padding:0;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));height:100dvh;min-height:0}
+#home{position:relative;z-index:0;isolation:isolate;overflow:hidden;padding:0;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));height:100dvh;min-height:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .homevid{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:contain;background:var(--bg)}
-.burger{position:fixed;z-index:50;transform:translateZ(0);-webkit-transform:translateZ(0);top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:44px;height:44px;border:0;background:none;padding:10px 8px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
-.burger span{display:block;height:2.5px;background:var(--fg);border-radius:2px;transition:transform .25s,opacity .2s}
-.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(9.25px) rotate(45deg)}
-.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
-.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-9.25px) rotate(-45deg)}
-.menu{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.5vw,28px)}
+.burger{position:fixed;z-index:1000;top:calc(6px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:48px;height:48px;margin:0;padding:0;border:0;border-radius:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;display:block;line-height:0;-webkit-tap-highlight-color:transparent}
+.burger svg{display:block;margin:auto;width:28px;height:22px}
+.burger .i-close,.burger[aria-expanded="true"] .i-open{display:none}
+.burger[aria-expanded="true"] .i-close{display:block}
+.menu{position:fixed;inset:0;z-index:999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.5vw,28px)}
 .menu h2{margin:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(30px,4.5vw,56px)}
 .menu a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
 .menu a:hover,.menu a:focus-visible{border-color:currentColor}
@@ -120,7 +119,7 @@ dialog.modal::backdrop{background:rgb(0 0 0 / .45);-webkit-backdrop-filter:blur(
 .stagewrap{margin-top:auto}
 .stagewrap + .label{margin-bottom:auto;margin-top:-28px;position:relative;z-index:1}
 /* phones: the video content spans 18–78% across and 26–64% down; scale it and shift it so it sits dead centre */
-@media (max-aspect-ratio:1/1){.homevid{inset:auto;width:115%;height:auto;left:-5.1%;top:50%;transform:translateY(-45.2%)}}
+@media (max-aspect-ratio:1/1){.homevid{inset:auto;width:115%;height:64.6875vw;left:-5.1%;top:calc(50% - 29.24vw)}}
 @media (max-width:700px){
   .flow{--size:min(64vw,340px)}
 }
@@ -130,20 +129,13 @@ dialog.modal::backdrop{background:rgb(0 0 0 / .45);-webkit-backdrop-filter:blur(
 <style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-<nav class="menu" id="menu" aria-label="Pages" hidden>
-  <h2><a href="#about">About</a></h2>
-  <h2><a href="#work">Selected Work</a></h2>
-  <h2><a href="#inspo">Current Inspo</a></h2>
-  <h2><a href="#contact">Contact</a></h2>
-</nav>
 <section class="view" id="home">
   <h1 class="sr">SOPHIE BERRY</h1>
   <video class="homevid" src="video/home-2.mp4" poster="images/home-poster-2.png" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
 </section>
 
 <section class="view page" id="about" hidden>
-  <div class="bar"><a href="#">SOPHIE BERRY</a><span>About</span></div>
+  <div class="bar"><a href="#">SOPHIE BERRY</a></div>
   <article class="aboutbox">
     <img src="images/sophie.jpg" alt="Sophie Berry">
     <div class="abouttext">
@@ -157,7 +149,7 @@ dialog.modal::backdrop{background:rgb(0 0 0 / .45);-webkit-backdrop-filter:blur(
 </section>
 
 <section class="view page" id="work" hidden>
-  <div class="bar"><a href="#">SOPHIE BERRY</a><span>Selected Work</span></div>
+  <div class="bar"><a href="#">SOPHIE BERRY</a></div>
   <div class="stagewrap"><div class="flow" id="workFlow" tabindex="0" aria-label="Selected work, use arrow keys to browse"></div></div>
   <div class="label">
     <h2 id="workTitle"></h2>
@@ -175,7 +167,7 @@ dialog.modal::backdrop{background:rgb(0 0 0 / .45);-webkit-backdrop-filter:blur(
 </section>
 
 <section class="view page" id="inspo" hidden>
-  <div class="bar"><a href="#">SOPHIE BERRY</a><span>Current Inspo</span></div>
+  <div class="bar"><a href="#">SOPHIE BERRY</a></div>
   <div class="stagewrap"><div class="flow" id="inspoFlow" tabindex="0" aria-label="Current inspiration, use arrow keys to browse"></div></div>
   <div class="label">
     <div class="arrows">
@@ -186,11 +178,19 @@ dialog.modal::backdrop{background:rgb(0 0 0 / .45);-webkit-backdrop-filter:blur(
 </section>
 
 <section class="view page" id="contact" hidden>
-  <div class="bar"><a href="#">SOPHIE BERRY</a><span>Contact</span></div>
+  <div class="bar"><a href="#">SOPHIE BERRY</a></div>
   <a class="mail" href="mailto:sophienberry@gmail.com">sophienberry@gmail.com</a>
 </section>
 
 <div class="toast" id="toast" role="status" hidden></div>
+
+<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="i-open" viewBox="0 0 28 22" width="28" height="22" aria-hidden="true"><path d="M1 2h26M1 11h26M1 20h26" stroke="#e3132c" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg><svg class="i-close" viewBox="0 0 28 22" width="28" height="22" aria-hidden="true"><path d="M5 2l18 18M23 2L5 20" stroke="#e3132c" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg></button>
+<nav class="menu" id="menu" aria-label="Pages" hidden>
+  <h2><a href="#about">About</a></h2>
+  <h2><a href="#work">Selected Work</a></h2>
+  <h2><a href="#inspo">Current Inspo</a></h2>
+  <h2><a href="#contact">Contact</a></h2>
+</nav>
 
 <script>
 /* ---------- content ---------- */
