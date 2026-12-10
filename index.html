@@ -32,11 +32,18 @@ button{font:inherit;color:inherit}
 
 /* home */
 .view{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(24px,4vw,48px);padding-block:48px}
-#home h1{font-family:var(--font);margin:0;font-weight:800;font-size:clamp(48px,13vw,200px);line-height:.9;letter-spacing:-.02em;text-wrap:balance}
-#home nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px clamp(24px,4vw,56px)}
-#home nav h2{margin:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(22px,2.8vw,34px)}
-#home nav a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
-#home nav a:hover,#home nav a:focus-visible{border-color:currentColor}
+#home{position:relative;overflow:hidden;padding:0;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));height:100dvh;min-height:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.homevid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--bg)}
+.burger{position:absolute;z-index:3;top:calc(20px + env(safe-area-inset-top,0px));right:max(20px,env(safe-area-inset-right,0px));width:44px;height:44px;border:0;background:none;padding:10px 8px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
+.burger span{display:block;height:2.5px;background:var(--fg);border-radius:2px;transition:transform .25s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(9.25px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-9.25px) rotate(-45deg)}
+.menu{position:absolute;inset:0;z-index:2;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.5vw,28px)}
+.menu h2{margin:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(30px,4.5vw,56px)}
+.menu a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+.menu a:hover,.menu a:focus-visible{border-color:currentColor}
 
 /* inner pages */
 .page{justify-content:flex-start;gap:0;padding-block:0 56px}
@@ -112,9 +119,9 @@ dialog.modal::backdrop{background:rgb(0 0 0 / .45);-webkit-backdrop-filter:blur(
 /* carousel pages: covers and title sit in the middle of the screen */
 .stagewrap{margin-top:auto}
 .stagewrap + .label{margin-bottom:auto;margin-top:-28px;position:relative;z-index:1}
+@media (max-aspect-ratio:1/1){.homevid{width:150%;left:-23%}}
 @media (max-width:700px){
   .flow{--size:min(64vw,340px)}
-  #home nav{display:grid;grid-template-columns:auto auto;justify-content:center;gap:10px 32px}
 }
 @media (prefers-reduced-motion:reduce){.item{transition:none}}
 </style>
@@ -123,8 +130,10 @@ dialog.modal::backdrop{background:rgb(0 0 0 / .45);-webkit-backdrop-filter:blur(
 </head>
 <body>
 <section class="view" id="home">
-  <h1>SOPHIE BERRY</h1>
-  <nav aria-label="Pages">
+  <h1 class="sr">SOPHIE BERRY</h1>
+  <video class="homevid" src="video/home-1.mp4" poster="images/home-poster-1.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <nav class="menu" id="menu" aria-label="Pages" hidden>
     <h2><a href="#about">About</a></h2>
     <h2><a href="#work">Selected Work</a></h2>
     <h2><a href="#inspo">Current Inspo</a></h2>
@@ -363,13 +372,20 @@ document.addEventListener('click',e=>{
   });
 });
 
+/* home menu */
+const burger=document.querySelector('.burger'),menu=document.getElementById('menu');
+function setMenu(open){menu.hidden=!open;burger.setAttribute('aria-expanded',open)}
+burger.addEventListener('click',()=>setMenu(menu.hidden));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
 /* routing */
 const views=[...document.querySelectorAll('.view')];
 function show(){
   const id=location.hash.slice(1);
   const target=views.find(v=>v.id===id)||document.getElementById('home');
   views.forEach(v=>v.hidden=v!==target);
-  scrollTo(0,0);
+  scrollTo(0,0);setMenu(false);
+  const v=document.querySelector('.homevid');if(target.id==='home'){v.play().catch(()=>{})}else{v.pause()}
   if(target.id==='work'){work.go(work.cur)}
   if(target.id==='inspo'){inspo.go(inspo.cur)}
 }
