@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Sophie Berry: website design, podcast production, project management, marketing strategy, content creation and social management. Tulsa, OK and worldwide.">
+<title>Sophie Berry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Playfair+Display:ital,wght@1,400&display=swap">
+<style>
+/* Layout: pink and red throughout; home with the name, big; Selected Work and Contact are cover-flow pages — tilted covers either side of one flat cover, reflections underneath, title below. */
+:root{
+  --bg:#ff9fda;
+  --fg:#e3132c;
+  --muted:#b81530;
+  --edge:#f47cc3;
+  --red:#e3132c;
+  --font:"Archivo","Helvetica Neue",Arial,sans-serif; /* the name only */
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif; /* headings, links, buttons */
+  --body:"Newsreader",Georgia,"Times New Roman",serif; /* running text */
+  color-scheme:light;
+}
+html,body{height:100%;background:var(--bg);color:var(--fg)}
+body{font-family:var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
+button{font:inherit;color:inherit}
+
+/* home */
+.view{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(24px,4vw,48px);padding-block:48px}
+#home{position:relative;z-index:0;isolation:isolate;overflow:hidden;padding:0;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));height:100dvh;min-height:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.homevid{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:contain;background:var(--bg)}
+.burger{position:fixed;z-index:1000;top:calc(6px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:48px;height:48px;margin:0;padding:0;border:0;border-radius:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;display:block;line-height:0;-webkit-tap-highlight-color:transparent}
+.burger svg{display:block;margin:auto;width:28px;height:22px}
+.burger .i-close,.burger[aria-expanded="true"] .i-open{display:none}
+.burger[aria-expanded="true"] .i-close{display:block}
+.menu{position:fixed;inset:0;z-index:999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.5vw,28px)}
+.menu h2{margin:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(30px,4.5vw,56px)}
+.menu a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+.menu a:hover,.menu a:focus-visible{border-color:currentColor}
+
+/* inner pages */
+.page{justify-content:flex-start;gap:0;padding-block:0 56px}
+.bar{align-self:stretch;padding-right:52px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-block:20px}
+.bar a{font-family:var(--font);font-weight:800;text-decoration:none;font-size:18px;letter-spacing:-.01em}
+.bar span{font-family:var(--serif);font-style:italic;font-size:22px}
+.stub{font-family:var(--font);margin:auto 0;font-weight:800;font-size:clamp(40px,9vw,120px);line-height:.95}
+
+/* about */
+.aboutbox{margin:auto 0;width:min(880px,100%);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:clamp(20px,4vw,48px);
+  border:1px solid var(--edge);padding:clamp(16px,3vw,32px);text-align:left;box-sizing:border-box}
+.aboutbox img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.abouttext{display:grid;gap:16px;min-width:0}
+.abouttext p{margin:0;font-size:clamp(17px,1.6vw,20px);line-height:1.55;max-width:60ch}
+.reslink{text-decoration:underline;text-underline-offset:3px}
+.socials{display:flex;gap:18px;align-items:center}
+.socials a{display:inline-flex;transition:opacity .2s}
+.socials a:hover{opacity:.6}
+.socials svg{width:28px;height:28px;display:block}
+@media (max-width:640px){.aboutbox{grid-template-columns:1fr}.aboutbox img{max-width:360px}}
+
+/* cover flow */
+.stagewrap{align-self:stretch;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  background:linear-gradient(to bottom,var(--bg) 0%,rgb(255 159 218 / 0) 18%,rgb(255 159 218 / 0) 55%,var(--bg) 100%),radial-gradient(ellipse 70% 90% at 50% 40%,var(--bg) 55%,var(--edge) 100%);overflow:hidden;padding-block:clamp(24px,5vw,56px) 0}
+.flow{--size:clamp(170px,34vw,380px);position:relative;height:calc(var(--size) * 1.3);perspective:1100px;touch-action:pan-y;user-select:none;outline:none}
+.item{position:absolute;left:50%;top:0;width:var(--size);height:var(--size);margin-left:calc(var(--size) / -2);
+  transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .55s;cursor:pointer;border:0;padding:0;background:none;transform-style:preserve-3d}
+.face,.refl{position:absolute;left:0;width:100%;height:100%;background:#000;overflow:hidden}
+.face{top:0}
+.refl{top:100%;margin-top:2px;transform:scaleY(-1);pointer-events:none;
+  -webkit-mask-image:linear-gradient(to top,rgb(0 0 0 / .4),transparent 32%);mask-image:linear-gradient(to top,rgb(0 0 0 / .4),transparent 32%)}
+.item img,.item .art{display:block;width:100%;height:100%;object-fit:cover}
+.item:not(.on){filter:brightness(.9)}
+.label{display:flex;flex-direction:column;align-items:center;gap:8px;padding-inline:16px;min-height:96px}
+.label h2{margin:0;font-family:var(--font);font-weight:800;font-size:clamp(26px,3.2vw,40px);line-height:1;letter-spacing:-.01em;text-wrap:balance}
+.label p{margin:0;color:var(--muted);font-style:italic;font-size:18px;max-width:52ch;text-wrap:balance}
+.arrows{display:flex;gap:10px;margin-top:6px}
+.btn{border:1.5px solid var(--fg);background:var(--bg);border-radius:999px;padding:7px 18px;cursor:pointer;font-family:var(--serif);font-style:italic;font-weight:400;font-size:19px;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--fg);color:var(--bg)}
+.btn.ghost{border-color:var(--edge)}
+
+/* work pop-up */
+dialog.modal{--bg:#ffffff;--fg:#111111;--muted:#5c5c5c;--edge:#e6e6e6;border:0;padding:0;width:min(860px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;background:var(--bg);color:var(--fg);box-shadow:0 24px 80px rgb(0 0 0 / .35)}
+dialog.modal::backdrop{background:rgb(0 0 0 / .45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.mhead{text-align:left;position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 24px 16px;background:var(--bg);border-bottom:1px solid var(--edge)}
+.mhead h2{margin:0;font-family:var(--font);font-weight:800;font-size:clamp(26px,3.6vw,40px);line-height:1;letter-spacing:-.01em}
+.mhead p{margin:6px 0 0;color:var(--muted);font-style:italic;font-size:18px}
+.close{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--fg);background:var(--bg);font-size:22px;line-height:1;cursor:pointer}
+.close:hover{background:var(--fg);color:var(--bg)}
+.detail{text-align:left;display:grid;gap:16px;padding:20px 24px 28px}
+.detail .meta{color:var(--muted);font-size:15px;margin:0}
+.detail p{margin:0;font-size:17px;line-height:1.55;max-width:65ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tags li{border:1px solid var(--fg);border-radius:50%;padding:3px 14px;font-family:var(--serif);font-style:italic;font-size:17px;font-variant-numeric:lining-nums}
+/* media sit in one row at a shared height, so a lone image never blows up to full width */
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.shots img,.shots video{flex:none;display:block;height:clamp(220px,42vh,380px);width:auto;max-width:100%;object-fit:cover;background:var(--edge);scroll-snap-align:start}
+
+/* contact */
+.mail{margin:auto 0;font-family:var(--serif);font-style:italic;font-size:clamp(30px,6vw,72px);text-decoration:none;overflow-wrap:anywhere;border-bottom:1px solid transparent}
+.mail:hover{border-color:currentColor}
+.email{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3vw,32px);user-select:all}
+.art{display:flex!important;flex-direction:column;justify-content:space-between;padding:8%;box-sizing:border-box;text-align:left}
+.art.red{background:var(--red);color:#fff}
+.art.black{background:#111;color:#fff}
+.art.paper{background:#f4f2ee;color:#111}
+.art.blank{background:var(--edge);color:var(--fg)}
+.art b{font-family:var(--font);font-weight:800;font-size:calc(var(--size) * .16);line-height:.9;letter-spacing:-.02em}
+.art small{font-size:calc(var(--size) * .055);opacity:.85}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);font-size:15px;padding:10px 20px;border-radius:999px;z-index:20}
+
+/* carousel pages: covers and title sit in the middle of the screen */
+.stagewrap{margin-top:auto}
+.stagewrap + .label{margin-bottom:auto;margin-top:-28px;position:relative;z-index:1}
+/* phones: the video content spans 18–78% across and 26–64% down; scale it and shift it so it sits dead centre */
+@media (max-aspect-ratio:1/1){.homevid{inset:auto;width:115%;height:64.6875vw;left:-5.1%;top:calc(50% - 29.24vw)}}
+@media (max-width:700px){
+  .flow{--size:min(64vw,340px)}
+}
+@media (prefers-reduced-motion:reduce){.item{transition:none}}
+</style>
+
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<section class="view" id="home">
+  <h1 class="sr">SOPHIE BERRY</h1>
+  <video class="homevid" src="video/home-3.mp4" poster="images/home-poster-3.png" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+</section>
+
+<section class="view page" id="about" hidden>
+  <div class="bar"><a href="/">SOPHIE BERRY</a></div>
+  <article class="aboutbox">
+    <img src="images/sophie.jpg" alt="Sophie Berry">
+    <div class="abouttext">
+      <p>All-in-one creative services by Sophie Berry, working from Tulsa but available worldwide.</p>
+      <p>I bring the business, technical and creative sides to every project. I studied international business, information systems and Chinese, then built my career in creative marketing and production in New York.</p>
+      <p>Specializing in Marketing Strategy, Project Management, Website Design, Content Creation, Social Management and Podcast Production.</p>
+      <p><a class="reslink" href="Sophie_Berry_Resume.pdf" target="_blank" rel="noopener">View my full resume</a></p>
+      <p class="socials"><a href="https://www.linkedin.com/in/sophie-n-berry/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 10.5v6M7.5 7.6v.1M11 16.5v-6M11 13.2c0-1.6 1-2.8 2.5-2.8s2.5 1 2.5 2.8v3.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a href="https://www.instagram.com/sophienberry/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg></a><a href="mailto:sophienberry@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a></p>
+    </div>
+  </article>
+</section>
+
+<section class="view page" id="work" hidden>
+  <div class="bar"><a href="/">SOPHIE BERRY</a></div>
+  <div class="stagewrap"><div class="flow" id="workFlow" tabindex="0" aria-label="Selected work, use arrow keys to browse"></div></div>
+  <div class="label">
+    <h2 id="workTitle"></h2>
+    <p id="workSub"></p>
+    <div class="arrows">
+      <button class="btn ghost" type="button" data-step="-1" data-flow="work" aria-label="Previous">←</button>
+      <button class="btn" type="button" id="workMore">See the project</button>
+      <button class="btn ghost" type="button" data-step="1" data-flow="work" aria-label="Next">→</button>
+    </div>
+  </div>
+  <dialog class="modal" id="workModal" aria-labelledby="mTitle">
+    <div class="mhead"><div><h2 id="mTitle"></h2><p id="mSub"></p></div><button class="close" type="button" id="mClose" aria-label="Close">×</button></div>
+    <article class="detail" id="workDetail"></article>
+  </dialog>
+</section>
+
+<section class="view page" id="inspo" hidden>
+  <div class="bar"><a href="/">SOPHIE BERRY</a></div>
+  <div class="stagewrap"><div class="flow" id="inspoFlow" tabindex="0" aria-label="Current inspiration, use arrow keys to browse"></div></div>
+  <div class="label">
+    <div class="arrows">
+      <button class="btn ghost" type="button" data-step="-1" data-flow="inspo" aria-label="Previous">←</button>
+      <button class="btn ghost" type="button" data-step="1" data-flow="inspo" aria-label="Next">→</button>
+    </div>
+  </div>
+</section>
+
+<section class="view page" id="contact" hidden>
+  <div class="bar"><a href="/">SOPHIE BERRY</a></div>
+  <a class="mail" href="mailto:sophienberry@gmail.com">sophienberry@gmail.com</a>
+</section>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="i-open" viewBox="0 0 28 22" width="28" height="22" aria-hidden="true"><path d="M1 2h26M1 11h26M1 20h26" stroke="#e3132c" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg><svg class="i-close" viewBox="0 0 28 22" width="28" height="22" aria-hidden="true"><path d="M5 2l18 18M23 2L5 20" stroke="#e3132c" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg></button>
+<nav class="menu" id="menu" aria-label="Pages" hidden>
+  <h2><a href="/about">About</a></h2>
+  <h2><a href="/work">Selected Work</a></h2>
+  <h2><a href="/inspo">Current Inspo</a></h2>
+  <h2><a href="/contact">Contact</a></h2>
+</nav>
+
+<script>
+/* ---------- content ---------- */
+const WORK=[
+ {id:"alexis",title:"Alexis Ohanian",sub:"content strategy & social for the co-founder of reddit",cover:"alexis-cover",meta:"Content strategy & social · NYC",
+  body:["Managed content strategy and social execution for Alexis Ohanian, co-founder of Reddit.","This included developing high-impact narratives, producing culturally relevant content, running the content calendar, and keeping the messaging aligned with his investments, values and public presence."],
+  tags:["content strategy","narrative development","content production","content calendar","social execution"],
+  shots:[["alexis-grid","Grid of Alexis Ohanian social posts with view counts up to 2.5M"],["alexis-02","Sophie and Alexis Ohanian reviewing content on a laptop"],["v:alexis-02","Alexis Ohanian social clip"]]},
+ {id:"rounds",title:"Rounds",sub:"where healthcare meets wall street",cover:"rounds-cover",meta:"Producer · NYC",
+  body:["End-to-end production for a video podcast on health tech and investing, presented by Silicon Valley Bank and hosted by Christina Farr and Stephanie Davis. Prepped guests and talking points, built each run-of-show, ran studio days in New York, and turned every episode into clips and social posts.","Guests included leaders from Midi Health, Rock Health Advisory, Aidoc, Oxeon, Grow Therapy and Talkspace."],
+  tags:["guest prep","run-of-show","studio days","clips & social posts","linkedin & youtube"],
+  shots:[["v:rounds-02","Rounds episode footage: host and guest at the mics in the studio"],["rounds-01","Two Rounds episodes in the studio, hosts and guests at the mics"],["v:rounds-01","Rounds social clip with captions"]]},
+ {id:"moffett",title:"Matt Moffett",sub:"portfolio site for a tulsa artist",cover:"moffett-03",meta:"Design & build · Tulsa",
+  body:["A home for Matt's paintings, mosaics, sculptures and prints. Every piece shows full size, with what's available listed first and sold work kept on view.","The site is built from custom HTML and hosted on GitHub Pages, with a simple dashboard built on Pages CMS so Matt can add new work himself."],
+  tags:["web design","custom html","github pages","pages cms dashboard"],
+  shots:[["moffett-home","Homepage of Matt Moffett's website: Enter into a land of whimsy. Loose, magical, realism."],["moffett-02","Painting of a villa and its gardens, with a fountain and pond"],["moffett-03","Painting of a polar bear in a tiara and a walrus in a jeweled crown, with a bear, a cow and a leopard"]]},
+ {id:"athlos",title:"ATHLOS",sub:"creative strategy & live social for the women's track meet",cover:"athlos-01",meta:"Creative strategy, social & media management · New York · London",
+  body:["<strong>ATHLOS 2024:</strong> Led creative strategy and content development across social for ATHLOS NYC 2024, managed the content calendar, built relationships with athletes and partners, and coordinated pre- and post-production for content shoots.","Partnerships managed included Toyota, Spectrum, WYN Beauty and Megan Thee Stallion.","ATHLOS NYC 2024 was a Shorty Awards finalist in the Real-Time Response and Event & Experiential categories.","<strong>ATHLOS NYC 2025 and ATHLOS LDN 2026:</strong> On-site media manager directing live EVS clipping from the broadcast truck, calling key moments as they happened so the social team could edit while the meet was still running, and co-managed live posting to amplify athlete moments and fan engagement in real time."],
+  tags:["creative strategy","content calendar","partnerships","shoot production","EVS direction","real-time social"],
+  shots:[["athlos-01","Sprinter lifting the ATHLOS London 2026 crown"],["athlos-02","Broadcast truck multiviewer and EVS controller during ATHLOS"]]},
+ {id:"update",title:"UPDATE",sub:"social & influencers for a caffeine-free energy drink",cover:"update-cover",meta:"Social, influencers & activations",
+  body:["Ran social for UPDATE, a paraxanthine-powered, caffeine-free energy drink. Managed the brand’s influencer program and helped produce IRL activations in the lead-up to its relaunch with co-founder Kim Kardashian."],
+  tags:["social management","influencer marketing","IRL activations","event production"],
+  shots:[["update-01","Update energy drink cans in berry, lime, mandarin and peach"],["update-02","Energy without caffeine: zero caffeine, zero sugar, zero crash, zero jitters"],["update-03","Elevate your focus, not heart rate: a typical energy drink compared with Update"]]},
+ {id:"spicewheel",title:"Spice Wheel",sub:"social, content & video for a masala dabba brand",cover:"spicewheel-cover",meta:"Social, content & video · TikTok, Instagram, Facebook, Pinterest, YouTube",
+  body:["Social management for Spice Wheel, a masala dabba brand, plus content and video produced end to end, from scripting through filming, editing and posting.","Drove Spice Wheel's social engagement rate from 7.8% to 28.1%, a 3.6x increase.","September 2025/2026 sales: $1,154 → $12,783. Same month, one year apart. The difference was marketing."],
+  tags:["social management","scripting","filming","editing"],
+  shots:[["spicewheel-grid","Grid of Spice Wheel social posts: the gift box, kitchen videos and the history of the masala dabba"],["v:spicewheel-01","Spice Wheel video: spooning turmeric and coriander from a masala dabba"],["spicewheel-02","Spice Wheel masala dabba held over a flower bed, filled with whole and ground spices"]]},
+ {id:"jack",title:"Jack Alexander",sub:"a coffee table book for tulsa collectors",cover:"jack-01",meta:"Book designer & producer · Tulsa",
+  body:["Produced and edited a coffee table book for Tulsa art collectors Jack and Jan Alexander, documenting their personal collection of more than 2,000 works of art.","The book is both an archive and a love letter to a lifetime of collecting, capturing the depth behind one of Tulsa's most remarkable private collections."],
+  tags:["book production","editing","art direction","print production"],
+  shots:[["jack-01","Silhouette of two people on a beach, from the Jack Alexander book"],["v:jack-01","Sneak peek inside the Alexander home and collection, Tulsa"]]},
+ {id:"desiwok",title:"Desi Wok",sub:"social content & influencers",cover:"desiwok-cover-2",meta:"Social content & influencers · Tulsa",
+  body:["Created a summer social content bundle for Desi Wok to grow awareness and sales through the season.","Alongside organic social, managed influencer content that put Desi Wok in front of thousands of new customers."],
+  tags:["social content","influencer marketing","seasonal campaign"],
+  shots:[["desiwok-grid-2","Grid of Desi Wok TikTok posts with view counts up to 41.7K: chicken tikka masala, owner Labrena Shamsi, and the restaurant on 41st and Hudson"],["v:desiwok-01","Desi Wok summer menu video: tandoor plate, chili garlic noodles, piña colada masala"],["v:desiwok-02","Influencer video: first time trying Desi Wok"]]}
+];
+
+WORK.push({id:"id",title:"i-D Magazine",sub:"short-form video concepts for tiktok + youtube shorts",cover:"id-cover",meta:"Short-form video concepts · TikTok, YouTube Shorts",
+  body:["Brainstormed + developed engaging, original concepts for short-form video content designed for TikTok + YouTube Shorts.","Collaborated with creative teams to identify emerging trends, audience behaviors, and platform best practices to ensure content ideas were relevant and highly shareable."],
+  tags:[],shots:[["id-cover","i-D magazine cover, The Adult Issue no. 179"]]});
+
+/* order the projects appear in, starting from the one shown first */
+const ORDER=["alexis","id","athlos","update","rounds","moffett","spicewheel","jack","desiwok"];
+WORK.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
+
+const EMAIL="sophienberry@gmail.com";
+const CONTACT=[
+ {title:"Email",sub:"tell me what you're working on and when you need it",
+  art:`<div class="art red"><small>sophie berry</small><b>EMAIL<br>ME</b></div>`,
+  action:`<div class="email">${EMAIL}</div><div class="arrows"><button class="btn" type="button" id="copyEmail">Copy email</button></div>`},
+ {title:"Sophie Berry",sub:"Tulsa, OK · Worldwide",img:"sophie",
+  action:``},
+ {title:"Instagram",sub:"@studio51media",
+  art:`<div class="art black"><small>instagram</small><b>@studio<br>51media</b></div>`,
+  action:`<a class="btn" href="https://www.instagram.com/studio51media" target="_blank" rel="noopener">Open Instagram</a>`},
+ {title:"Résumé",sub:"Sophie Berry, full resume",
+  art:`<div class="art paper"><small>sophie berry</small><b>RÉSUMÉ</b></div>`,
+  action:`<a class="btn" href="Sophie_Berry_Resume.pdf" target="_blank" rel="noopener">Open résumé (PDF)</a>`}
+];
+
+/* ---------- cover flow ---------- */
+function coverFlow(el,items,start,onChange,opts={}){
+  let cur=start;
+  const scrub=opts.hoverScroll&&matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const nodes=items.map((it,i)=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='item';b.tabIndex=-1;
+    b.innerHTML=`<span class="face">${it.html}</span><span class="refl" aria-hidden="true">${it.html}</span>`;
+    b.setAttribute('aria-label',it.label);
+    b.addEventListener('click',()=>{
+      if(dragged) return;
+      if(i===cur){onChange(cur,true);return}
+      go(i);
+      if(scrub) onChange(i,true); // with a mouse, clicking any cover opens it
+    });
+    el.appendChild(b);return b;
+  });
+  if(scrub){
+    // hovering a cover brings it into focus; a short pause while covers slide stops them chasing the cursor
+    let lockUntil=0,pending=null,pendingIdx=-1;
+    el.addEventListener('mousemove',e=>{
+      if(Date.now()<lockUntil) return;
+      const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('.item');
+      const i=hit?nodes.indexOf(hit):-1;
+      if(i<0||i===cur){clearTimeout(pending);pendingIdx=-1;return}
+      if(i===pendingIdx) return;
+      clearTimeout(pending);pendingIdx=i;
+      pending=setTimeout(()=>{pendingIdx=-1;go(i);lockUntil=Date.now()+450},90);
+    });
+    el.addEventListener('mouseleave',()=>{clearTimeout(pending);pendingIdx=-1});
+  }
+  function layout(){
+    const s=nodes[0].offsetWidth, N=nodes.length;
+    nodes.forEach((n,i)=>{
+      let off=i-cur;
+      if(opts.loop){ off=((off%N)+N)%N; if(off>N/2) off-=N; } // wrap so the row is continuous
+      const a=Math.abs(off), sg=Math.sign(off);
+      let t;
+      if(off===0) t='translateX(0) translateZ(0) rotateY(0)';
+      else t=`translateX(${sg*(s*.62+(a-1)*s*.26)}px) translateZ(${-s*.55}px) rotateY(${-sg*62}deg)`;
+      // a cover wrapping from one end to the other jumps instead of sliding across the middle
+      const jump=n._off!==undefined&&Math.abs(off-n._off)>N/2;
+      if(jump){n.style.transition='none';n.style.transform=t;n.offsetWidth;n.style.transition=''}
+      else n.style.transform=t;
+      n._off=off;n.style.zIndex=100-a;n.classList.toggle('on',off===0);
+    });
+  }
+  function go(i){
+    const N=items.length;
+    cur=opts.loop?((i%N)+N)%N:Math.max(0,Math.min(N-1,i));
+    layout();onChange(cur,false);
+  }
+  el.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}
+    if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}
+    if(e.key==='Enter'){onChange(cur,true)}
+  });
+  let x0=null,dragged=false;
+  el.addEventListener('pointerdown',e=>{x0=e.clientX;dragged=false});
+  el.addEventListener('pointermove',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>8)dragged=true});
+  el.addEventListener('pointerup',e=>{
+    if(x0===null)return;const dx=e.clientX-x0;x0=null;
+    if(Math.abs(dx)>40)go(cur+(dx<0?Math.max(1,Math.round(-dx/120)):-Math.max(1,Math.round(dx/120))));
+    setTimeout(()=>dragged=false,0);
+  });
+  let wheelLock=0;
+  el.addEventListener('wheel',e=>{
+    if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
+    e.preventDefault();const now=Date.now();if(now-wheelLock<220)return;wheelLock=now;go(cur+(e.deltaX>0?1:-1));
+  },{passive:false});
+  addEventListener('resize',layout);
+  return {go,step:d=>go(cur+d),layout,get cur(){return cur}};
+}
+
+/* work */
+const wTitle=document.getElementById('workTitle'),wSub=document.getElementById('workSub'),wMore=document.getElementById('workMore'),wDetail=document.getElementById('workDetail');
+const tagList=t=>`<ul class="tags">${t.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const modal=document.getElementById('workModal');
+function openWork(i){
+  const w=WORK[i];
+  document.getElementById('mTitle').textContent=w.title;
+  document.getElementById('mSub').textContent=w.sub;
+  wDetail.innerHTML=`<div class="shots">${w.shots.map(([s,a])=>s.startsWith('v:')
+      ?`<video src="videos/${s.slice(2)}.mp4" poster="images/${s.slice(2)}-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="${a}"></video>`
+      :`<img src="images/${s}.jpg" alt="${a}">`).join('')}</div>
+    ${w.body.map(p=>`<p>${p}</p>`).join('')}`;
+  modal.showModal();modal.scrollTop=0;
+}
+const work=coverFlow(document.getElementById('workFlow'),
+  WORK.map(w=>({label:w.title,html:`<img src="images/${w.cover}.jpg" alt="" draggable="false">`})),0,
+  (i,open)=>{
+    wTitle.textContent=WORK[i].title;wSub.textContent=WORK[i].sub;
+    if(open)openWork(i);
+  },{hoverScroll:true,loop:true});
+wMore.addEventListener('click',()=>openWork(work.cur));
+document.getElementById('mClose').addEventListener('click',()=>modal.close());
+modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+
+/* inspo: add picture filenames (in images/inspo/) to this list */
+const INSPO=['inspo-07.jpg','inspo-01.jpg','inspo-02.jpg','inspo-03.jpg','inspo-05.gif','inspo-06.jpg','inspo-08.jpg','inspo-09.jpg','inspo-10.jpg'];
+const inspoItems=INSPO.length
+  ?INSPO.map((f,i)=>({label:`Inspo ${i+1}`,html:`<img src="images/inspo/${f}" alt="" draggable="false">`}))
+  :Array.from({length:7},(_,i)=>({label:`Inspo ${i+1}`,html:`<div class="art blank"><small>current inspo</small><b>${String(i+1).padStart(2,'0')}</b></div>`}));
+const inspo=coverFlow(document.getElementById('inspoFlow'),inspoItems,0,()=>{},{hoverScroll:true,loop:true});
+
+const flows={work,inspo};
+document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{
+  flows[b.dataset.flow].step(+b.dataset.step);
+}));
+
+/* toast + copy */
+const toast=document.getElementById('toast');let tt;
+function say(m){toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toast.hidden=true,2000)}
+document.addEventListener('click',e=>{
+  if(e.target.id!=='copyEmail')return;
+  navigator.clipboard.writeText(EMAIL).then(()=>say('Email copied'),()=>{
+    const r=document.createRange();r.selectNodeContents(document.querySelector('.email'));
+    getSelection().removeAllRanges();getSelection().addRange(r);say('Email selected, copy it with ⌘C');
+  });
+});
+
+/* home menu */
+const burger=document.querySelector('.burger'),menu=document.getElementById('menu');
+function setMenu(open){menu.hidden=!open;burger.setAttribute('aria-expanded',open)}
+burger.addEventListener('click',()=>setMenu(menu.hidden));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+/* routing: clean addresses like /about (about.html, work.html etc. are copies of this page so GitHub Pages serves /about directly) */
+const views=[...document.querySelectorAll('.view')];
+const ROUTES=views.map(v=>v.id).filter(id=>id!=='home');
+function show(){
+  const id=location.pathname.replace(/^\/+|\/+$/g,'').split('/')[0];
+  const target=views.find(v=>v.id===id&&id!=='home')||document.getElementById('home');
+  views.forEach(v=>v.hidden=v!==target);
+  scrollTo(0,0);setMenu(false);
+  const v=document.querySelector('.homevid');if(target.id==='home'){v.play().catch(()=>{})}else{v.pause()}
+  if(target.id==='work'){work.go(work.cur)}
+  if(target.id==='inspo'){inspo.go(inspo.cur)}
+}
+/* old links like sophieberry.net/#work still work, and the address is tidied to /work */
+function fromHash(){const h=location.hash.slice(1);if(ROUTES.includes(h)||h===''&&location.href.endsWith('#'))history.replaceState(null,'','/'+h)}
+fromHash();addEventListener('hashchange',()=>{fromHash();show()});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target)return;
+  const u=new URL(a.href,location.href);if(u.origin!==location.origin)return;
+  const id=u.pathname.replace(/^\/+|\/+$/g,'');if(id!==''&&!ROUTES.includes(id))return;
+  e.preventDefault();if(u.pathname!==location.pathname)history.pushState(null,'',u.pathname);show();
+});
+addEventListener('popstate',show);show();
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c3a91c5081a9411ebf5494ef4b8b426b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
