@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -135,7 +136,7 @@ dialog.modal::backdrop{background:rgb(0 0 0 / .45);-webkit-backdrop-filter:blur(
 </section>
 
 <section class="view page" id="about" hidden>
-  <div class="bar"><a href="#">SOPHIE BERRY</a></div>
+  <div class="bar"><a href="/">SOPHIE BERRY</a></div>
   <article class="aboutbox">
     <img src="images/sophie.jpg" alt="Sophie Berry">
     <div class="abouttext">
@@ -149,7 +150,7 @@ dialog.modal::backdrop{background:rgb(0 0 0 / .45);-webkit-backdrop-filter:blur(
 </section>
 
 <section class="view page" id="work" hidden>
-  <div class="bar"><a href="#">SOPHIE BERRY</a></div>
+  <div class="bar"><a href="/">SOPHIE BERRY</a></div>
   <div class="stagewrap"><div class="flow" id="workFlow" tabindex="0" aria-label="Selected work, use arrow keys to browse"></div></div>
   <div class="label">
     <h2 id="workTitle"></h2>
@@ -167,7 +168,7 @@ dialog.modal::backdrop{background:rgb(0 0 0 / .45);-webkit-backdrop-filter:blur(
 </section>
 
 <section class="view page" id="inspo" hidden>
-  <div class="bar"><a href="#">SOPHIE BERRY</a></div>
+  <div class="bar"><a href="/">SOPHIE BERRY</a></div>
   <div class="stagewrap"><div class="flow" id="inspoFlow" tabindex="0" aria-label="Current inspiration, use arrow keys to browse"></div></div>
   <div class="label">
     <div class="arrows">
@@ -178,7 +179,7 @@ dialog.modal::backdrop{background:rgb(0 0 0 / .45);-webkit-backdrop-filter:blur(
 </section>
 
 <section class="view page" id="contact" hidden>
-  <div class="bar"><a href="#">SOPHIE BERRY</a></div>
+  <div class="bar"><a href="/">SOPHIE BERRY</a></div>
   <a class="mail" href="mailto:sophienberry@gmail.com">sophienberry@gmail.com</a>
 </section>
 
@@ -186,10 +187,10 @@ dialog.modal::backdrop{background:rgb(0 0 0 / .45);-webkit-backdrop-filter:blur(
 
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="i-open" viewBox="0 0 28 22" width="28" height="22" aria-hidden="true"><path d="M1 2h26M1 11h26M1 20h26" stroke="#e3132c" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg><svg class="i-close" viewBox="0 0 28 22" width="28" height="22" aria-hidden="true"><path d="M5 2l18 18M23 2L5 20" stroke="#e3132c" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg></button>
 <nav class="menu" id="menu" aria-label="Pages" hidden>
-  <h2><a href="#about">About</a></h2>
-  <h2><a href="#work">Selected Work</a></h2>
-  <h2><a href="#inspo">Current Inspo</a></h2>
-  <h2><a href="#contact">Contact</a></h2>
+  <h2><a href="/about">About</a></h2>
+  <h2><a href="/work">Selected Work</a></h2>
+  <h2><a href="/inspo">Current Inspo</a></h2>
+  <h2><a href="/contact">Contact</a></h2>
 </nav>
 
 <script>
@@ -380,18 +381,28 @@ burger.addEventListener('click',()=>setMenu(menu.hidden));
 menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 
-/* routing */
+/* routing: clean addresses like /about (about.html, work.html etc. are copies of this page so GitHub Pages serves /about directly) */
 const views=[...document.querySelectorAll('.view')];
+const ROUTES=views.map(v=>v.id).filter(id=>id!=='home');
 function show(){
-  const id=location.hash.slice(1);
-  const target=views.find(v=>v.id===id)||document.getElementById('home');
+  const id=location.pathname.replace(/^\/+|\/+$/g,'').split('/')[0];
+  const target=views.find(v=>v.id===id&&id!=='home')||document.getElementById('home');
   views.forEach(v=>v.hidden=v!==target);
   scrollTo(0,0);setMenu(false);
   const v=document.querySelector('.homevid');if(target.id==='home'){v.play().catch(()=>{})}else{v.pause()}
   if(target.id==='work'){work.go(work.cur)}
   if(target.id==='inspo'){inspo.go(inspo.cur)}
 }
-addEventListener('hashchange',show);show();
+/* old links like sophieberry.net/#work still work, and the address is tidied to /work */
+function fromHash(){const h=location.hash.slice(1);if(ROUTES.includes(h)||h===''&&location.href.endsWith('#'))history.replaceState(null,'','/'+h)}
+fromHash();addEventListener('hashchange',()=>{fromHash();show()});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target)return;
+  const u=new URL(a.href,location.href);if(u.origin!==location.origin)return;
+  const id=u.pathname.replace(/^\/+|\/+$/g,'');if(id!==''&&!ROUTES.includes(id))return;
+  e.preventDefault();if(u.pathname!==location.pathname)history.pushState(null,'',u.pathname);show();
+});
+addEventListener('popstate',show);show();
 </script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c3a91c5081a9411ebf5494ef4b8b426b"}'></script><!-- End Cloudflare Web Analytics -->
